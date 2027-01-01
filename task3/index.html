@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>頁面置換 ｜ OS Tea Shop</title>
+<link rel="stylesheet" href="../assets/shop.css">
+<link rel="stylesheet" href="../assets/lab.css">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="pantry.webp" as="image">
+<link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/shop.js"></script>
+<script defer src="../assets/guide.js"></script>
+<script defer src="../assets/lab.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body class="lab lab3" data-title="03　頁面置換" data-edit="設定存取序列">
+<header></header>
+<main>
+<section class="scene" aria-label="前台取用冰箱原料，缺頁時由後廚從冷凍倉庫補貨">
+<aside class="receipt"><b>原料需求單</b><div id="requests" class="scroll"></div></aside>
+<div class="kitchen">
+<canvas id="room" width="840" height="224" aria-hidden="true"></canvas>
+<div class="warehouse"><b>冷凍倉庫 · 硬碟</b><div id="supply"></div></div>
+<section id="sign" aria-label="前後廚看板">
+<div class="request"><span id="need"></span><b id="outcome"></b><button id="why" hidden>置換原因</button></div>
+<div class="jobs"><div><b>後廚</b><span id="order"></span></div><div><b>前台</b><span id="phase"></span></div></div>
+</section>
+<div id="slotLabels"></div>
+<canvas id="foreground" width="840" height="224" aria-hidden="true"></canvas>
+</div></section>
+<section class="wood writing"><div class="frame"><div class="slate">
+<div class="heading"><h2>存取紀錄 <small>冰箱 · 記憶體 ｜ 每欄一次存取</small></h2><span id="position"></span><div id="decision" hidden></div><div class="counts"><span class="good">✓ 命中 Hit <b id="hits"></b></span><span class="bad">× 缺頁 Fault <b id="faults"></b></span></div></div>
+<div id="history" tabindex="0" aria-label="每次存取後的冰箱內容"></div>
+</div></div></section>
+<section class="wood desk">
+<div class="choice"><div class="options"><div class="switch" id="modes" aria-label="置換策略"><button>FIFO</button><button>LRU</button></div>
+<label>格數 <select id="capacity" aria-label="Frame 數量"></select></label><button id="explain">演算法說明</button></div>
+<p role="status" id="reason"></p></div>
+<div class="transport">
+<button id="reset" title="R">重設</button><button id="prev" title="←">上一步</button>
+<button class="primary" id="play" title="空白鍵">播放</button>
+<button id="next" title="→">下一步</button>
+<select id="speed" aria-label="播放速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+<button id="compare">比較結果</button>
+</div>
+</section>
+</main>
+<dialog aria-labelledby="title"></dialog>
+</body></html>
