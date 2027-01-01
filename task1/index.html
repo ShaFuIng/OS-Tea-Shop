@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPU 排程 ｜ OS Tea Shop</title>
+<link rel="stylesheet" href="../assets/shop.css">
+<link rel="stylesheet" href="cpu.css">
+<link rel="preload" href="../assets/shop.png" as="image">
+<script defer src="../assets/shop.js"></script>
+<script defer src="schedule.js"></script>
+<script defer src="cpu.js"></script>
+<script defer src="lessons.js"></script>
+</head><body class="cpu">
+<header></header>
+<main>
+<section class="scene" aria-label="飲料店排程"></section>
+<section class="charts wood">
+<div class="frame"><div class="slate">
+<div class="line"><button id="chartHelp" class="plain">甘特圖 <small>Gantt Chart</small></button>
+<span id="finished"></span></div>
+<div id="viewport"><div id="timeline" tabindex="0" role="slider" aria-label="模擬時間" aria-valuemin="0"></div></div>
+<div class="line metrics"><span>平均等待時間</span><b id="avg"></b><small id="unit"></small><button id="formula">查看計算方式</button></div>
+</div></div>
+</section>
+<section class="wood desk">
+<div class="choices"><div id="modes" class="group"><button>FCFS</button><button>SJF</button><button>RR</button></div>
+<button id="explain">演算法介紹</button>
+<label id="quantum" hidden>時間片 <input id="q" type="number" min="1" max="99" value="2"></label>
+<p id="reason" role="status"></p></div>
+<div class="transport">
+<button id="reset" title="R">重設</button><button id="prev" title="←">上一步</button>
+<button id="play" class="primary" title="空白鍵">播放</button>
+<button id="next" title="→">下一步</button>
+<select id="speed" aria-label="播放速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+<button id="compare">比較結果</button>
+</div></section>
+</main>
+<dialog aria-labelledby="title"></dialog>
+</body></html>

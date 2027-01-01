@@ -28,7 +28,7 @@ function modal(title,content,wide=false) {
   if(!dlg.open)dlg.showModal();
   dlg.scrollTop=0;
 }
-dlg.addEventListener('click',e=>{ if(e.target===dlg&& !dlg.getBoundingClientRect().containsPoint) {
+dlg.addEventListener('click',e=>{ if(e.target===dlg) {
   const r=dlg.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();
 }});
@@ -113,5 +113,6 @@ if(home){
     <button class="primary" id="ok">知道了</button>`);
   dlg.addEventListener('click',e=>{if(e.target.id==='ok')dlg.close()});
   if(!reduce.matches)setInterval(()=>clerk([1,2,3,2,1,2,3,2,1,0,0,0,0,0,0][Math.floor(performance.now()/185)%15]),155);
+  $('.classes article').addEventListener('pointerenter',()=>ding(430));
 }else $('#back').onclick=leave;
 
