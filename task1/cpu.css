@@ -15,9 +15,6 @@
 .running i{display:block;height:100%;transition:width .16s}
 .rail{right:2.4%;min-width:16%;max-width:29%;background:var(--wood);border:4px ridge #eda65d}
 .rail strong{letter-spacing:.08em}.rail strong small{letter-spacing:0;color:#ffe4ba}
-#tickets{display:flex;justify-content:center;gap:.36em;flex-wrap:wrap;align-items:center;margin-top:.32em}
-#tickets span{display:grid;padding:.26em .55em;color:#2f2015;text-shadow:none;box-shadow:1px 2px 3px #27160e66;font:bold 1.12em Arial;border-radius:3px;animation:open .22s}
-#tickets small{font-size:.78em;line-height:1.6}
 .charts{padding:.8vh 1.5vw .4vh}
 .charts .frame{height:100%;padding:clamp(6px,.55vw,12px);min-width:0}
 .charts .slate{padding:.4vh 2.5vw .7vh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:24fr 48fr 28fr}
@@ -101,8 +98,7 @@ td button{padding:.15em .5em}
   .cpu .scene{height:clamp(285px,46vw,390px)}
   .charts{height:230px}
   .rail{font-size:13px}
-  .rail small{display:none}
-  #tickets>small{display:block}
+  .rail strong small{display:none}
   .running{left:46%}
   .choices,.transport{flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 0}
   #reason{width:100%;text-align:center;min-height:2.6em}
@@ -123,9 +119,6 @@ td button{padding:.15em .5em}
   .running{left:44%}
   .rail{min-width:28%;right:1%;top:8px;max-width:34%}
   .rail strong{font-size:12px}
-  #tickets{gap:2px;margin:0}
-  #tickets span{padding:2px;font-size:11px}
-  #tickets span small{display:none}
   .cpu .drinks{display:none}
   .charts{height:216px;padding:4px}
   .charts .slate{padding-inline:15px}
@@ -149,7 +142,7 @@ td button{padding:.15em .5em}
   .actions.tools{justify-content:center}
   .welcome>div:first-child{height:5em}
 }
-@media(max-width:390px){.cpu #sound{display:none}.cpu nav>*{padding:.36em}.cpu h1{font-size:13px}.running{font-size:11px;left:42%}}
+@media(max-width:390px){.cpu nav>*{padding:.36em}.cpu h1{font-size:13px}.running{font-size:11px;left:42%}}
 .person em{display:none}
 .person.collect em{display:block;position:absolute;left:16%;top:39%;font-size:1.2em;animation:open .3s ease-out}
 .cpu .person{transition-duration:var(--walk,.46s)}
@@ -223,3 +216,246 @@ td button{padding:.15em .5em}
   .cpu .wide .paper{padding:9px}
 }
 
+
+/* Runtime scene: the counter, hands and drinks share one coordinate system. */
+.theatre{display:block;position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.actorID{position:absolute;transform:translateX(-50%);font:bold clamp(12px,1.15vw,21px)/1.28 Arial;color:#241c17;padding:.05em .44em;border:2px solid #35241c;box-shadow:0 2px 0 #4227148c;border-radius:.45em;white-space:nowrap}
+.actorID.selected{outline:2px solid #fff6b9;z-index:1}
+.actorID.selected:after{content:'';position:absolute;top:calc(100% + 3px);left:calc(50% - .32em);border:.32em solid transparent;border-top-color:#fff6b9}
+.cpu .now,.cpu .clock,.cpu .rail{top:3%;z-index:2}
+.now{display:flex;align-items:center;position:absolute;left:50%;transform:translateX(-50%);border:2px solid #e1b067;background:#33231cf5;border-radius:.75em;padding:.42em .8em;gap:.85em;box-shadow:0 3px 0 #522a18,0 6px 10px #2f170b55}
+.cpu .running{position:static;font-size:1.05em;transform:none;background:none;border:none;padding:0;box-shadow:none}
+.running div{height:.34em}
+.running i{transition:none}
+#action{color:#ffdf95;border-left:1px solid #ffdf9580;padding-left:.65em;font-size:.98em;white-space:nowrap}
+#action:empty{display:none}
+.rail{padding:.35em .66em}
+.live{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#271d15;font:bold clamp(13px,1.1vw,20px) Arial}
+#timeline .cursor{z-index:1}
+@media(min-width:851px) and (max-height:700px){
+  .now,.cpu .rail{font-size:13px}
+}
+@media(max-width:1060px){
+  .now{font-size:13px;left:47%;padding:.45em .7em}
+  .cpu .rail{font-size:13px}
+  .cpu .rail strong small{display:none}
+}
+@media(max-width:850px){
+  .cpu .scene{height:calc(38vw + 73px);background:var(--wood)}
+  .theatre{height:calc(100% - 73px);top:73px}
+  .actorID{border-width:1px;font-size:clamp(10px,2vw,14px);padding:0 .28em}
+  .cpu .clock,.cpu .now,.cpu .rail{top:34px;transform:translateY(-50%);border-width:1px;padding:.35em .5em}
+  .cpu .now{left:45%;transform:translate(-50%,-50%);font-size:12px}
+  .cpu .rail{max-width:30%;font-size:12px}
+  #action{font-size:.93em}
+}
+@media(max-width:650px){
+  .cpu .now{display:block;left:43%;font-size:11px}
+  .cpu .now .running{font-size:1em}
+  #action{border:none;padding:0;display:block;text-align:center;margin-top:.16em}
+  .cpu .clock{font-size:12px}
+  .cpu .rail{padding:2px 4px}
+  #chartHelp{font-size:15px;gap:.17em}
+  .slate>.line:first-child{gap:4px}
+}
+@media(max-width:375px){.cpu .now{font-size:10px}.cpu .rail strong{font-size:10px}.cpu .clock{font-size:11px}}
+
+.line>*{flex-shrink:0}
+#quick{background:#e4f3ca}
+#quick:hover{background:#d2ecab}
+#timeline .block{flex-shrink:0}
+#timeline .block:has(~.live){border-right-color:#fff9e9}
+#timeline .block.continue{border-right:0}
+
+.cupID{position:absolute;transform:translate(-50%,100%);color:#241c17;font:bold clamp(10px,1vw,16px)/1.2 Arial;border:1px solid #41291c;border-radius:3px;padding:.03em .27em;box-shadow:0 1px 1px #43201080}
+#sjfType{padding:.28em .45em;font-size:.94em}
+@media(max-width:850px){.cupID{font-size:clamp(7px,1.9vw,11px);padding:0 .1em}.choices #sjfType{font-size:12px;padding:.23em}.paper .group button{min-width:0;padding-inline:.55em}}
+@media(min-width:851px) and (max-width:1140px){.choices #sjfType{font-size:13px}.choices:has(#sjfType:not([hidden])) #reason{font-size:13px}}
+
+/* Keep the entire pavement visible on smaller screens. */
+@media(max-width:850px){
+  .cpu .scene{height:calc(25vw + 73px)}
+  .actorID{font-size:clamp(9px,2.25vw,13px);padding:0 .19em}
+  .cupID{font-size:clamp(7px,1.85vw,11px);padding:0 .07em;border:0}
+}
+@media(min-width:851px){
+  .cpu main{grid-template-rows:minmax(0,min(27vw,48%)) minmax(182px,1.75fr) minmax(110px,1fr)}
+}
+
+/* The queue is in dispatch order, independent of the customers' positions. */
+.cpu .rail{max-width:31%;right:1.45%;padding:.33em .62em}
+#tickets{display:flex;flex-wrap:wrap;justify-content:center;gap:.29em;margin-top:.24em}
+#tickets span{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:.38em;line-height:1.3;font-size:.94em;font-weight:800;border-radius:.36em;padding:.22em .44em;color:#281f14;text-shadow:none;box-shadow:0 2px #32190699}
+#tickets span b{font:900 1.08em Arial,sans-serif}
+#tickets em{font-size:.92em;font-style:normal}
+#tickets small{display:block;font-size:.94em;white-space:nowrap}
+#tickets span small{grid-column:1/-1}
+#tickets i{font-style:normal;opacity:.6}
+#tickets.busy span{display:block;font-size:.84em;padding:.18em .32em}
+#tickets.busy em{display:none}
+@media(min-width:851px){
+ .cpu .rail{font-size:clamp(13px,1.12vw,21px);min-width:19%}
+ .cpu .rail:has(.busy){width:30%;max-width:570px}
+ .rail:has(.busy) strong small{display:none}
+ .rail:has(.busy) strong:after{content:'剩餘 / 總時間';margin-left:1em;color:var(--gold);font-size:.88em}
+ #tickets.busy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #tickets.busy span{display:flex;justify-content:space-evenly;align-items:baseline;padding:.25em 0}
+ #tickets.busy small{font-size:0}
+ #tickets.busy small::after{content:attr(data-short);font:700 clamp(11px,.94vw,18px) Arial}
+}
+@media(min-width:851px) and (max-width:1150px){
+ .cpu .now{left:45%;font-size:13px}
+ #tickets em{display:none}
+ #tickets span{display:block}
+ #tickets.busy span{font-size:11px;padding-inline:0}
+ .cpu .rail:has(.busy){width:31%;right:1%}
+ .cpu .rail{padding-inline:.28em}
+}
+@media(max-width:850px){
+ .cpu .scene{height:calc(25vw + 127px)}
+ .cpu .theatre{top:127px;height:calc(100% - 127px)}
+ .cpu .clock{left:3%;top:30px;font-size:14px}
+ .cpu .now{top:30px;left:61%;font-size:12px}
+ .cpu .rail{display:flex;gap:.5em;align-items:center;justify-content:center;left:2%;right:2%;top:63px;transform:none;max-width:none;height:59px;font-size:12px;padding:.2em .38em;background:#291912c9}
+ .cpu .rail strong{font-size:12px;letter-spacing:.02em;flex:none}
+ #tickets{margin:0;gap:4px;justify-content:center}
+ #tickets span{padding:.15em .45em;font-size:12px}
+ #tickets.busy{display:grid;grid-template-columns:repeat(4,auto)}
+ #tickets.busy span{display:flex;font-size:12px}
+ #tickets.busy small{font-size:1em}
+}
+@media(max-width:540px){
+ #tickets em{display:none}
+ #tickets span{display:block}
+ .cpu .rail:has(.busy) strong{width:2.2em;line-height:1.25}
+ #tickets.busy span{font-size:11px;padding:.24em;gap:.21em}
+ #tickets.busy small{font-size:0}
+ #tickets.busy small::after{content:attr(data-short);font-size:11px}
+ .cpu .rail:has(.busy) strong:after{content:"剩/總";display:block;width:3em;font-size:10px;color:var(--gold)}
+}
+@media(max-width:375px){
+ .cpu .now{font-size:11px}
+ #tickets span{font-size:11px}
+ #tickets.busy{gap:3px}
+ #tickets.busy span{font-size:10px;padding-inline:.12em}
+ #tickets.busy small::after{font-size:10px}
+}
+.resultHead,.worked,#math div{display:flex;justify-content:space-between;align-items:center;gap:.4em;flex-wrap:wrap}
+.resultHead b{color:#28583f}
+.results th small{display:block;font-family:Arial,sans-serif;color:#725030}
+.results td{font-family:Arial,sans-serif}
+.results :is(tbody,thead) tr>*:nth-child(6){background:#efc05140;font-weight:900}
+.results .example{background:#dbeac4}
+.results tfoot{background:#24523c;color:#fff6db;font-weight:800}
+.results tfoot th{background:none}
+.results tfoot td:first-of-type{color:#ffe092}
+.worked{padding:.65em .85em;background:#efe3cc;border-radius:.55em;gap:.5em 1em}
+.worked label{display:grid;gap:.28em}
+#math{flex:auto;max-width:27em}
+#math b{color:#28583f}
+@media(max-width:650px){
+ .results th{line-height:1.3}
+ .results th small{margin-top:.2em}
+ .cpu .wide .results td{font-size:clamp(10px,2.95vw,13px)}
+ .cpu .wide .results th{font-size:clamp(10px,3.14vw,13px)}
+ .scrollcharts{--unit-width:19px}
+ .resultHead+.scrollcharts{padding-inline:.8em}
+ .results .badge{padding:.1em .26em}
+ .worked label{display:flex;align-items:center}
+ .worked select{padding:.3em}
+ .worked{padding:.45em .55em}
+ #math{flex:1 0 100%;font-size:.94em}
+}
+
+/* The receipt and the counter share one row. The chart keeps its full width. */
+.floor{display:grid;grid-template-columns:clamp(244px,23vw,460px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:var(--wood)}
+.orderBook{display:flex;flex-direction:column;min-height:0;color:#45291a;border:4px ridge #b27342;background:linear-gradient(115deg,#fff4d8,#ffe4ae);padding:.36em .56em .55em;font-size:clamp(13px,1.14vw,21px);line-height:1.28}
+.orderTitle{display:flex;align-items:center;justify-content:space-between;gap:.28em;padding:.22em .12em .54em;border-bottom:1px dashed #b78051;white-space:nowrap}
+.orderTitle h2{font-size:1.18em;letter-spacing:.035em}
+.orderTitle small{font-weight:600;color:#724229;font-size:.82em}
+.orderScroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b78b5a transparent}
+#orderSheet{border-collapse:separate;border-spacing:0;table-layout:fixed;white-space:nowrap}
+#orderSheet thead{position:sticky;top:0;z-index:1}
+#orderSheet thead th{font-size:.93em;background:#ffe8b9;line-height:1.2;border-bottom-color:#b78b5a;padding:.35em 0}
+#orderSheet thead th:first-child{width:19%}
+#orderSheet thead th:last-child{width:26%}
+#orderSheet thead small{font-size:.79em;color:#815438;margin-top:.05em}
+#orderSheet tbody tr{position:relative;cursor:pointer}
+#orderSheet tbody :is(th,td){background:none;border-bottom:1px dashed #b47a4166;padding:.38em 0}
+#orderSheet tbody td{font:700 1.05em Arial,sans-serif}
+#orderSheet button{box-shadow:none;border:0;padding:.05em .47em;transform:none!important}
+#orderSheet button::after{content:"";position:absolute;inset:0}
+#orderSheet tbody tr:hover,#orderSheet tbody tr:focus-within{outline:2px solid #b77530;outline-offset:-2px}
+#orderSheet td span{display:inline-block;min-width:4.1em;font:800 .85em/1.6 var(--chalk);border-radius:.38em}
+#orderSheet [data-state=future]{color:#796955}
+#orderSheet [data-state=future] button{filter:saturate(.24)}
+#orderSheet [data-state=ready] span{background:#c3e4f7;color:#1d4659}
+#orderSheet [data-state=done] span{background:#d5e7ba;color:#295322}
+#orderSheet [data-state=active]{color:#fffbea;background:#24523d}
+#orderSheet [data-state=active] span{background:#ffca6e;color:#5b2e0d}
+#orderSheet .arriving td:nth-child(2){text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ea8a26;text-decoration-thickness:2px}
+@media(min-width:851px){
+ .floor{--band:clamp(72px,5.86vw,115px)}
+ .cpu .floor .scene{display:grid;grid-template-columns:15% minmax(0,1fr) 43%;grid-template-rows:var(--band);align-items:center;background:var(--wood);padding-inline:1%;gap:1%}
+ .cpu .floor .theatre{top:var(--band);height:calc(100% - var(--band))}
+ .cpu .floor :is(.now,.rail,.clock){position:static;transform:none;justify-self:center;min-width:0;max-width:100%;padding:.3em .52em;border-width:2px}
+ .cpu .floor .clock{font-size:clamp(16px,1.54vw,29px);width:100%;white-space:nowrap}
+ .cpu .floor .now{font-size:clamp(12px,1.12vw,21px);gap:.6em;width:100%;justify-content:center}
+ .cpu .floor .rail{width:100%;display:flex;align-items:center;justify-content:space-evenly;gap:.45em;background:#301d14be;font-size:clamp(12px,1.03vw,20px);min-height:70%}
+ .cpu .floor .rail strong{font-size:1em;letter-spacing:0;white-space:nowrap}
+ .cpu .floor .rail strong small,.cpu .floor .rail:has(.busy) strong:after{display:block;font-size:.81em;margin:0}
+ .cpu .floor #tickets{margin:0}
+ .cpu .floor #tickets.busy{flex:1;gap:.23em}
+ .cpu .floor #tickets.busy span{font-size:.88em;padding-block:.23em}
+ .cpu .floor #tickets:not(.busy) span{padding:.2em .35em}
+ .cpu .floor #tickets.busy small::after{font-size:clamp(10px,.89vw,17px)}
+ .orderScroll{flex:1;container-type:size}
+ #orderSheet{font-size:clamp(12px,calc(100cqh / (var(--jobs) * 1.62 + 2.9)),1em);height:min(100%,calc((var(--jobs) + 1) * 2.7em))}
+ #orderSheet tbody :is(th,td){padding-block:0}
+ #orderSheet button{line-height:1.28}
+ #orderSheet td span{line-height:1.5}
+ .cpu .floor .rail:has(.busy) strong small{display:none}
+ .cpu .floor .rail:has(.busy) strong:after{margin-top:.22em}
+ @container (max-height:200px){
+  #orderSheet thead th{padding-block:.14em}
+  #orderSheet thead small{display:inline;margin-left:2px}
+ }
+}
+@media(min-width:851px) and (max-width:1210px){
+ .cpu .floor .now{display:block;text-align:center;font-size:13px}
+ .cpu .floor #action{display:block;font-size:.89em;padding:0;border:none;margin-top:.16em}
+ .cpu .floor #action:empty{display:none}
+ .cpu .floor #tickets span{display:block}
+ .cpu .floor #tickets em{display:none}
+ .cpu .floor #tickets.busy span{display:flex}
+ .cpu .floor .rail:has(.busy) strong{white-space:normal;flex:0 0 2.6em;line-height:1.18}
+ .cpu .floor .rail:has(.busy) strong:after{content:'剩/總';font-size:10px}
+ .cpu .floor #tickets:not(.busy) span{padding-inline:.22em}
+ .cpu .floor .clock{font-size:15px}
+}
+@media(max-width:850px){
+ .floor{display:flex;flex-direction:column}
+ .orderBook{order:2;font-size:14px;padding:.27em .52em .32em}
+ .orderTitle{padding-block:.15em .32em}
+ .orderScroll{max-height:13.4em}
+ #orderSheet thead th{padding:.32em 0}
+ #orderSheet thead small{display:inline;margin-left:.3em}
+ #orderSheet tbody :is(th,td){padding-block:.22em}
+}
+@media(max-width:375px){
+ .orderBook{font-size:13px}
+ .orderScroll{max-height:12.8em}
+}
+
+.rushCards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:.48em}
+#lessonScene .rushCards .cell{max-width:none;min-width:0;padding:.55em .1em;font-size:.93em}
+.rushCards small{color:#ffde96;font-size:.94em}
+.lessonChart{min-width:0;width:100%;overflow-x:auto;scrollbar-color:#ecc98a transparent;scrollbar-width:thin;padding-inline:.6em}
+#lessonScene .lessonChart .mini{min-width:calc(var(--duration) * var(--unit-width,24px))!important;padding-inline:0}
+.fastest b{color:#ffdb87}
+@media(max-width:720px){
+ .rushCards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rushCards .sprite{height:2.6em}
+ .lessonChart{--unit-width:21px}
+}
+@media(max-width:375px){#lessonScene .rushCards .cell{font-size:11px}}

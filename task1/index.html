@@ -4,26 +4,38 @@
 <title>CPU 排程 ｜ OS Tea Shop</title>
 <link rel="stylesheet" href="../assets/shop.css">
 <link rel="stylesheet" href="cpu.css">
-<link rel="preload" href="../assets/shop.png" as="image">
+<link rel="preload" href="art/room.webp" as="image">
+<link rel="stylesheet" href="../assets/guide.css">
 <script defer src="../assets/shop.js"></script>
+<script defer src="../assets/guide.js"></script>
 <script defer src="schedule.js"></script>
+<script defer src="stage.js"></script>
 <script defer src="cpu.js"></script>
 <script defer src="lessons.js"></script>
 </head><body class="cpu">
 <header></header>
 <main>
+<div class="floor">
+<aside class="orderBook" aria-labelledby="ordersHeading">
+<div class="orderTitle"><h2 id="ordersHeading">今日訂單表</h2><small>點選訂單回看抵達時刻</small></div>
+<div class="orderScroll"><table id="orderSheet" aria-labelledby="ordersHeading">
+<thead><tr><th scope="col">程序</th><th scope="col" title="抵達時間 Arrival Time">抵達<small>AT</small></th><th scope="col" title="製作時間 Burst Time">製作<small>BT</small></th><th scope="col">剩餘</th><th scope="col">狀態</th></tr></thead>
+<tbody></tbody></table></div>
+</aside>
 <section class="scene" aria-label="飲料店排程"></section>
+</div>
 <section class="charts wood">
 <div class="frame"><div class="slate">
 <div class="line"><button id="chartHelp" class="plain">甘特圖 <small>Gantt Chart</small></button>
 <span id="finished"></span></div>
 <div id="viewport"><div id="timeline" tabindex="0" role="slider" aria-label="模擬時間" aria-valuemin="0"></div></div>
-<div class="line metrics"><span>平均等待時間</span><b id="avg"></b><small id="unit"></small><button id="formula">查看計算方式</button></div>
+<div class="line metrics"><span>平均等待時間</span><b id="avg"></b><small id="unit"></small><button id="formula">計算明細</button></div>
 </div></div>
 </section>
 <section class="wood desk">
 <div class="choices"><div id="modes" class="group"><button>FCFS</button><button>SJF</button><button>RR</button></div>
-<button id="explain">演算法介紹</button>
+<select id="sjfType" aria-label="最短工作排程方式" hidden><option value="SJF">非搶先（作業）</option><option value="SRTF">搶先 SRTF</option></select>
+<button id="explain">演算法說明</button>
 <label id="quantum" hidden>時間片 <input id="q" type="number" min="1" max="99" value="2"></label>
 <p id="reason" role="status"></p></div>
 <div class="transport">
