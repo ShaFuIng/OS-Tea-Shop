@@ -12,8 +12,7 @@ const icons = {
   reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',play:'M6 3v18l14-9z',
   pause:'M7 5v14M17 5v14',chart:'M4 20v-7h3v7zM11 20V4h3v16zM18 20V9h3v11z',
   arrow:'M3 12h17m-7-7 7 7-7 7', info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6m0-10v.5',
-  close:'M6 6l12 12M18 6 6 18',sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q6 7 0 14',
-  mute:'M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6',check:'M4 12l5 5L20 6'
+  close:'M6 6l12 12M18 6 6 18',check:'M4 12l5 5L20 6'
 };
 const icon = name=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${name==='pause'?4:2}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`;
 const cup = `<svg aria-hidden="true" viewBox="0 0 40 44" stroke="#301e16" stroke-width="2.8" stroke-linejoin="round"><path d="M24 15 31 2h5l-7 14" fill="#ffa640"/><path fill="#fff8e8" d="M5 14h30l-4 27H9z"/><path fill="#f7b458" stroke="none" d="M8 21q5-3 12 0t12 0l-2 18H10z"/><path fill="#ffefcc" d="M3 10h34v6H3z"/><path stroke="white" d="M11 19l1 7"/><path stroke-width="5" stroke-linecap="round" d="M15 34h.1m5-6h.1m3 7h.1m4-6h.1"/></svg>`;
@@ -65,29 +64,15 @@ function leave(e){
   mosaic(false,()=>location.href=href);
 }
 addEventListener('pageshow',e=>{
-  if(e.persisted)document.querySelectorAll('canvas').forEach(c=>c.remove());
+  if(e.persisted)document.querySelectorAll('body > canvas').forEach(c=>c.remove());
   if(location.hash==='#enter'||e.persisted)mosaic(true);
 });
-let sound=false,audioCtx;
-function ding(hz=560) {
-  if(!sound||!audioCtx)return;
-  const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.frequency.value=hz; g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);
-  o.connect(g).connect(audioCtx.destination);o.start();o.stop(t+.2);
-}
-$('header').innerHTML=`<div class="brand">${cup} OS Tea Shop</div><h1>${home?'作業系統互動實驗室':'01　CPU 排程'}</h1>
-<nav><button id="sound" aria-label="開啟音效" title="開啟音效">${icon('mute')}</button>
-${home?'':`<button id="edit">${icon('orders')}訂單設定</button>`}
+const labHeader=document.body.dataset.title;
+$('header').innerHTML=`<div class="brand">${cup} OS Tea Shop</div><h1>${home?'作業系統互動實驗室':labHeader||'01　CPU 排程'}</h1>
+<nav>${home?'':`<button id="edit">${icon('orders')}${document.body.dataset.edit||'設定飲料訂單'}</button>`}
 <button id="help">${icon('book')}${home?'玩法說明':'教學說明'}</button>
 ${home?'':`<a id="back" href="../index.html#enter">${icon('home')}回首頁</a>`}</nav>`;
-$('#sound').onclick=()=>{
-  sound=!sound;
-  if(sound){audioCtx??=new AudioContext();audioCtx.resume();ding()}
-  $('#sound').innerHTML=icon(sound?'sound':'mute');
-  $('#sound').title=sound?'關閉音效':'開啟音效';
-  $('#sound').setAttribute('aria-label',$('#sound').title);
-};
-$('.scene').innerHTML=`<div class="shop"><div class="clerk">${sprite(0)}</div>
+if(!labHeader)$('.scene').innerHTML=`<div class="shop"><div class="clerk">${sprite(0)}</div>
 <div class="drinks">${[0,1,2].map(i=>`<span>${cup}</span>`).join('')}</div>
 <div class="guests"></div><div class="zzz">z</div></div>`;
 function clerk(frame){
@@ -100,19 +85,20 @@ if(home){
   $('.guests').innerHTML=[1,0,3,2].map((id,i)=>guest(id)).join('');
   const lessons=[
     ['CPU 排程','哪一杯飲料該先做？','FCFS　·　SJF　·　RR','cup'],
-    ['程序同步','為什麼兩位客人拿到相同號碼？','Lost Update　·　Mutex','ticket'],
+    ['程序同步','兩人下單，怎麼只多算一筆？','Lost Update　·　Mutex','ticket'],
     ['頁面置換','冰箱滿了，該換掉哪種原料？','FIFO　·　LRU','fridge']
   ];
   $('.classes').innerHTML=lessons.map(([name,question,tags,img],i)=>`<article class="frame"><div class="slate">
   <h2><b>0${i+1}</b>${name}${icon(img)}</h2><p>${question}</p><strong>${tags}</strong>
-  ${i?'<span class="soon">準備中</span>':`<a id="enter" href="task1/index.html#enter">開始實驗 ${icon('arrow')}</a>`}</div></article>`).join('');
-  $('#enter').onclick=leave;
+  <a id="enter${i?i+1:''}" href="task${i+1}/index.html#enter">開始實驗 ${icon('arrow')}</a></div></article>`).join('');
+  document.querySelectorAll('.classes a').forEach(a=>a.onclick=leave);
   $('#help').onclick=()=>modal('歡迎來到 OS Tea Shop',`<h3>一間飲料店，三個作業系統問題</h3>
-    <p>先到 CPU 排程櫃檯。跟著店員認識排程，或自己安排訂單，比較顧客等待的時間。</p>
-    <p>上方的喇叭可開啟提示音。程序同步與頁面置換還在準備中。</p>
+    <p><b>CPU 排程</b>　安排訂單，從甘特圖比較平均等待時間。</p>
+    <p><b>程序同步</b>　兩人同時網路下單，觀察計數器為什麼少加一次，再用 Mutex 保護更新流程。</p>
+    <p><b>頁面置換</b>　從冷凍倉庫把原料放進冰箱，看看 FIFO 和 LRU 會換掉哪份原料。</p>
+    <p>點任一塊黑板進入實驗。空白鍵可暫停播放，左右鍵可以逐步回看。</p>
     <button class="primary" id="ok">知道了</button>`);
   dlg.addEventListener('click',e=>{if(e.target.id==='ok')dlg.close()});
   if(!reduce.matches)setInterval(()=>clerk([1,2,3,2,1,2,3,2,1,0,0,0,0,0,0][Math.floor(performance.now()/185)%15]),155);
-  $('.classes article').addEventListener('pointerenter',()=>ding(430));
 }else $('#back').onclick=leave;
 

@@ -1,0 +1,22 @@
+# Local dependencies and browser test output
+node_modules/
+playwright-report/
+test-results/
+coverage/
+*.log
+
+# Local settings and operating system files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Submission packages and early animation studies
+*.zip
+/animation-preview/
+/customer-preview/
+/shake-preview/
