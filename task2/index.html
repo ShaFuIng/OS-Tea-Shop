@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>程序同步 ｜ OS Tea Shop</title>
+<link rel="stylesheet" href="../assets/shop.css">
+<link rel="stylesheet" href="../assets/lab.css">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="online.webp" as="image">
+<link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/shop.js"></script>
+<script defer src="../assets/guide.js"></script>
+<script defer src="../assets/lab.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body class="lab lab2" data-title="02　程序同步" data-edit="設定執行條件">
+<header></header>
+<main>
+<section class="scene" aria-label="兩位顧客同時網路下單，伺服器更新共用訂單數">
+<canvas id="room" width="840" height="224" aria-hidden="true"></canvas>
+<div class="server">
+<div class="rackTitle">飲料店伺服器</div>
+<div class="pipes">
+<div class="worker a" id="workerA"><b>Thread A</b><span>暫存器 <strong>—</strong></span><em></em></div>
+<div class="wire a" id="wireA"><i></i></div>
+<div class="screen"><div>共用訂單數</div><strong id="counter"></strong><small>counter</small></div>
+<div class="wire b" id="wireB"><i></i></div>
+<div class="worker b" id="workerB"><b>Thread B</b><span>暫存器 <strong>—</strong></span><em></em></div>
+<output id="packet" aria-hidden="true"></output>
+</div>
+<div class="gate"><i class="padlock"></i><span id="locker"></span></div>
+</div>
+<div class="phone a">顧客 A · 珍珠奶茶<span id="sentA"></span></div>
+<div class="phone b">顧客 B · 草莓牛奶<span id="sentB"></span></div>
+</section>
+<section class="wood writing"><div class="frame"><div class="slate">
+<div class="heading"><h2>執行紀錄</h2><span id="goal"></span><b id="verdict"></b></div>
+<div class="trace"><div id="log" class="scroll"><table><thead><tr><th>步驟</th><th class="a">Thread A</th><th class="b">Thread B</th><th>共用值</th><th>鎖</th></tr></thead><tbody></tbody></table></div>
+<aside id="program" aria-label="更新計數器的虛擬碼"></aside></div>
+<div id="lanes"></div>
+</div></div></section>
+<section class="wood desk">
+<div class="choice"><div class="options"><div class="switch" id="modes" aria-label="同步方式"><button data-mode="open">無鎖</button><button data-mode="mutex">Mutex 互斥鎖</button></div><button id="explain">原理說明</button></div>
+<p role="status" id="reason"></p></div>
+<div class="transport">
+<button id="reset" title="R">重設</button><button id="prev" title="←">上一步</button>
+<button class="primary" id="play" title="空白鍵">播放</button>
+<button id="next" title="→">下一步</button>
+<select id="speed" aria-label="播放速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+<button id="compare">比較結果</button>
+</div>
+</section>
+</main>
+<dialog aria-labelledby="title"></dialog>
+</body></html>
